@@ -1,4 +1,4 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Intermedio;
 
 /// <summary>
 /// Ejercicio 14 - Delegados, lambdas y eventos.

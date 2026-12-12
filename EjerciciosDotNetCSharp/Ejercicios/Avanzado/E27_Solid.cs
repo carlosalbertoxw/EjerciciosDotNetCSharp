@@ -1,4 +1,4 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Avanzado;
 
 /// <summary>
 /// Ejercicio 27 - Principios SOLID.

@@ -1,9 +1,9 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Basico;
 
 /// <summary>
 /// Ejercicio 10 - Interfaces.
-/// Principio: una interfaz define un CONTRATO (que métodos deben existir) sin
-/// decir COMO se implementan. Distintas clases pueden cumplir el mismo contrato,
+/// Principio: una interfaz define un CONTRATO (qué métodos deben existir) sin
+/// decir CÓMO se implementan. Distintas clases pueden cumplir el mismo contrato,
 /// lo que favorece el bajo acoplamiento.
 /// </summary>
 public class E10_Interfaces : IEjercicio

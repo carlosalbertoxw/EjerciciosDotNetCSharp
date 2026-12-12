@@ -1,10 +1,10 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Basico;
 
 /// <summary>
 /// Ejercicio 09 - Herencia y polimorfismo.
 /// Principio: una clase hija HEREDA de una clase base y puede REDEFINIR su
 /// comportamiento (override). El polimorfismo permite tratar objetos distintos
-/// a traves de un mismo tipo base y que cada uno responda a su manera.
+/// a través de un mismo tipo base y que cada uno responda a su manera.
 /// </summary>
 public class E09_HerenciaPolimorfismo : IEjercicio
 {
@@ -21,7 +21,7 @@ public class E09_HerenciaPolimorfismo : IEjercicio
         };
 
         // Polimorfismo: aunque el tipo de la variable es Animal, cada objeto
-        // ejecuta SU propia version de HacerSonido().
+        // ejecuta SU propia versión de HacerSonido().
         foreach (Animal animal in animales)
             Console.WriteLine($"{animal.Nombre,-10} dice: {animal.HacerSonido()}");
     }
@@ -46,7 +46,7 @@ file class Perro : Animal
     public override string HacerSonido() => "Guau!";
 }
 
-/// <summary>Gato también hereda y aporta su propia version.</summary>
+/// <summary>Gato también hereda y aporta su propia versión.</summary>
 file class Gato : Animal
 {
     public Gato(string nombre) : base(nombre) { }

@@ -1,4 +1,4 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Basico;
 
 /// <summary>
 /// Ejercicio 01 - Variables y tipos de datos.

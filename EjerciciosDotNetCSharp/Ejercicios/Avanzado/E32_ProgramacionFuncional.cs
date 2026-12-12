@@ -1,4 +1,4 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Avanzado;
 
 /// <summary>
 /// Ejercicio 32 - Programación funcional en C#.

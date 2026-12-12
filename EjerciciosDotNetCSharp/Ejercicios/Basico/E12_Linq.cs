@@ -1,9 +1,9 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Basico;
 
 /// <summary>
 /// Ejercicio 12 - LINQ (Language Integrated Query).
 /// Principio: consultar y transformar colecciones de forma declarativa (decir
-/// QUE queremos, no COMO recorrerlas). Where filtra, Select proyecta, OrderBy
+/// QUÉ queremos, no CÓMO recorrerlas). Where filtra, Select proyecta, OrderBy
 /// ordena, y hay agregados como Sum, Average, Count.
 /// </summary>
 public class E12_Linq : IEjercicio
@@ -39,8 +39,8 @@ public class E12_Linq : IEjercicio
         Console.WriteLine($"Precio promedio       : {productos.Average(p => p.Precio):C}");
         Console.WriteLine($"Producto más caro     : {productos.Max(p => p.Precio):C}");
 
-        // GroupBy: agrupar por categoria y contar.
-        Console.WriteLine("\nConteo por categoria:");
+        // GroupBy: agrupar por categoría y contar.
+        Console.WriteLine("\nConteo por categoría:");
         var porCategoria = productos.GroupBy(p => p.Categoria);
         foreach (var grupo in porCategoria)
             Console.WriteLine($"  {grupo.Key}: {grupo.Count()} producto(s)");
@@ -49,6 +49,6 @@ public class E12_Linq : IEjercicio
 
 /// <summary>
 /// 'record' es una forma concisa de declarar un tipo inmutable centrado en datos.
-/// Genera automaticamente constructor, comparación por valor y ToString().
+/// Genera automáticamente constructor, comparación por valor y ToString().
 /// </summary>
 file record Producto(string Nombre, decimal Precio, string Categoria);

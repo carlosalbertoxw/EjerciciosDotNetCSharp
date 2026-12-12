@@ -1,4 +1,4 @@
-using EjerciciosDotNetCSharp.Ejercicios;
+using EjerciciosDotNetCSharp.Ejercicios.Avanzado;
 
 namespace EjerciciosDotNetCSharp.Tests;
 

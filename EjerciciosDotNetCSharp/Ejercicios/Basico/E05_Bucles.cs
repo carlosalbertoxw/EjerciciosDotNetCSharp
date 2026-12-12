@@ -1,4 +1,4 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Basico;
 
 /// <summary>
 /// Ejercicio 05 - Bucles (iteración).

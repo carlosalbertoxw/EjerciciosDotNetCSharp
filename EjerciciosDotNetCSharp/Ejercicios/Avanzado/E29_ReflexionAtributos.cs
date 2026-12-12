@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Avanzado;
 
 /// <summary>
 /// Ejercicio 29 - Reflexión y atributos.

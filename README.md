@@ -7,7 +7,7 @@ consola.
 
 ## Requisitos
 
-- [.NET SDK 10.0](https://dotnet.microsoft.com/download) o superior
+- [.NET SDK 10.0](https://dotnet.microsoft.com/download) (cualquier 10.0.x; lo fija `global.json`)
 - Opcional: Visual Studio 2026 / VS Code con el kit de C#
 
 Verifica tu instalación con:
@@ -101,37 +101,39 @@ Los ejercicios están organizados en tres niveles de dificultad creciente.
 EjerciciosDotNetCSharp/
 ├── EjerciciosDotNetCSharp.slnx
 ├── global.json                          # Versión del SDK y ejecutor de pruebas
+├── Directory.Build.props                # Propiedades comunes a los proyectos
 ├── README.md
 ├── EjerciciosDotNetCSharp/
 │   ├── EjerciciosDotNetCSharp.csproj    # Proyecto SDK-style, net10.0
 │   ├── Program.cs                       # Menú con submenús por nivel
 │   └── Ejercicios/
 │       ├── IEjercicio.cs                # Contrato común (Titulo + Ejecutar)
+│       ├── Catalogo.cs                  # Encuentra los ejercicios y arma los niveles
 │       ├── Basico/                      # E01 a E12
 │       ├── Intermedio/                  # E13 a E22
 │       └── Avanzado/                    # E23 a E32
-└── EjerciciosDotNetCSharp.Tests/        # Pruebas con xUnit
+└── EjerciciosDotNetCSharp.Tests/        # Pruebas con xUnit: ejecutan todos los ejercicios
 ```
 
 ## Cómo agregar un ejercicio nuevo
 
-1. Crea una clase en la carpeta del nivel correspondiente que implemente `IEjercicio`:
+Crea una clase en la carpeta del nivel correspondiente que implemente `IEjercicio`:
 
-   ```csharp
-   public class E33_MiTema : IEjercicio
-   {
-       public string Titulo => "Mi tema nuevo";
-       public void Ejecutar()
-       {
-           // ... tu demostración aquí ...
-       }
-   }
-   ```
+```csharp
+namespace EjerciciosDotNetCSharp.Ejercicios.Avanzado;
 
-2. Regístrala en la lista del nivel correspondiente dentro de `Program.cs`.
+public class E33_MiTema : IEjercicio
+{
+    public string Titulo => "Mi tema nuevo";
+    public void Ejecutar()
+    {
+        // ... tu demostración aquí ...
+    }
+}
+```
 
-¡Listo! Aparecerá automáticamente en el submenú de ese nivel, y la prueba de humo de
-`TodosLosEjerciciosTests` lo ejecutará (actualiza ahí el total esperado de ejercicios).
+¡Listo! El menú la encuentra sola y la prueba de humo de `TodosLosEjerciciosTests` la
+ejecutará. El espacio de nombres decide el nivel y el número de la clase, el orden.
 
 ## Licencia
 

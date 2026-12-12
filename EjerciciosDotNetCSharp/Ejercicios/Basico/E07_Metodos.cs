@@ -1,4 +1,4 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Basico;
 
 /// <summary>
 /// Ejercicio 07 - Métodos (funciones).
@@ -15,7 +15,7 @@ public class E07_Metodos : IEjercicio
         int suma = Sumar(4, 6);
         Console.WriteLine($"Sumar(4, 6) = {suma}");
 
-        // Sobrecarga: mismo nombre, distintos parámetros. C# elige cual usar.
+        // Sobrecarga: mismo nombre, distintos parámetros. C# elige cuál usar.
         Console.WriteLine($"Sumar(1, 2, 3) = {Sumar(1, 2, 3)}");
 
         // Parámetro opcional (tiene valor por defecto).
@@ -26,7 +26,7 @@ public class E07_Metodos : IEjercicio
         DividirConResto(17, 5, out int cociente, out int resto);
         Console.WriteLine($"17 / 5 -> cociente {cociente}, resto {resto}");
 
-        // Método con cuerpo de expresion (forma abreviada, => ).
+        // Método con cuerpo de expresión (forma abreviada, => ).
         Console.WriteLine($"AlCuadrado(9) = {AlCuadrado(9)}");
     }
 

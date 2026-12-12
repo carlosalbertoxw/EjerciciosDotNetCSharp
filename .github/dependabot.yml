@@ -1,10 +1,20 @@
 version: 2
+# Los parches y las versiones menores llegan juntos en un solo PR, que se fusiona solo
+# si el CI pasa. Cada versión mayor llega en su propio PR para revisarla.
 updates:
   - package-ecosystem: nuget
     directory: /
     schedule:
       interval: monthly
+    groups:
+      parches-y-menores:
+        patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      parches-y-menores:
+        patterns: ["*"]
+        update-types: [minor, patch]

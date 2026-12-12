@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Avanzado;
 
 /// <summary>
 /// Ejercicio 25 - Concurrencia segura.

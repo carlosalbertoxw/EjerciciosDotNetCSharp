@@ -1,4 +1,4 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Intermedio;
 
 /// <summary>
 /// Ejercicio 16 - Structs vs clases (valor vs referencia).

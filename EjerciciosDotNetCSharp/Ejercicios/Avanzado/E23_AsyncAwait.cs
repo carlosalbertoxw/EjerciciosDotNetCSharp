@@ -1,12 +1,12 @@
 using System.Diagnostics;
 
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Avanzado;
 
 /// <summary>
 /// Ejercicio 23 - Programación asíncrona (async / await).
 /// Principio: 'await' libera el hilo mientras una operación lenta (red, disco)
-/// termina, en vez de bloquearlo. Varias tareas pueden ejecutarse en paralelo
-/// con Task.WhenAll, y IAsyncEnumerable entrega resultados a medida que llegan.
+/// termina, en vez de bloquearlo. Con Task.WhenAll se espera a varias a la vez,
+/// sin ocupar más hilos (el paralelismo real, con varios núcleos, es el ejercicio 24), y IAsyncEnumerable entrega resultados a medida que llegan.
 /// Aquí simulamos latencia con Task.Delay.
 /// </summary>
 public class E23_AsyncAwait : IEjercicio
@@ -27,14 +27,14 @@ public class E23_AsyncAwait : IEjercicio
         string b = await DescargarAsync("B", 150);
         Console.WriteLine($"  -> {a}, {b} en {reloj.ElapsedMilliseconds} ms");
 
-        // EN PARALELO: se lanzan juntas y se espera a ambas (~150 ms).
+        // A LA VEZ: se lanzan juntas y se espera a ambas (~150 ms).
         reloj.Restart();
-        Console.WriteLine("\nEn paralelo (Task.WhenAll):");
+        Console.WriteLine("\nA la vez (Task.WhenAll):");
         Task<string> t1 = DescargarAsync("C", 150);
         Task<string> t2 = DescargarAsync("D", 150);
         string[] resultados = await Task.WhenAll(t1, t2);
         Console.WriteLine($"  -> {string.Join(", ", resultados)} en {reloj.ElapsedMilliseconds} ms");
-        Console.WriteLine("\n(El paralelo tarda ~la mitad: no espera en fila.)");
+        Console.WriteLine("\n(Tarda ~la mitad: las esperas se solapan en lugar de ir en fila.)");
 
         // FLUJO ASÍNCRONO: cada elemento se procesa en cuanto está disponible.
         Console.WriteLine("\nFlujo asíncrono (await foreach):");

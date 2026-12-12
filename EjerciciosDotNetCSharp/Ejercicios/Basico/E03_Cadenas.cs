@@ -1,4 +1,4 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Basico;
 
 /// <summary>
 /// Ejercicio 03 - Cadenas de texto (string).
@@ -36,7 +36,7 @@ public class E03_Cadenas : IEjercicio
         // Interpolación vs concatenación.
         string usuario = "Ana";
         int puntos = 95;
-        Console.WriteLine($"\nInterpolacion : {usuario} tiene {puntos} puntos");
+        Console.WriteLine($"\nInterpolación : {usuario} tiene {puntos} puntos");
         Console.WriteLine("Concatenación : " + usuario + " tiene " + puntos + " puntos");
 
         // Cadena literal cruda ("""): respeta saltos de línea y comillas sin escaparlas.

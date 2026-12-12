@@ -1,4 +1,4 @@
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Basico;
 
 /// <summary>
 /// Ejercicio 08 - Clases y objetos (POO).
@@ -12,7 +12,7 @@ public class E08_ClasesYObjetos : IEjercicio
     public void Ejecutar()
     {
         // Crear objetos (instancias) a partir de la clase CuentaBancaria.
-        var cuenta = new CuentaBancaria("Ana Perez", 100m);
+        var cuenta = new CuentaBancaria("Ana Pérez", 100m);
         Console.WriteLine($"Titular: {cuenta.Titular}, saldo inicial: {cuenta.Saldo:C}");
 
         cuenta.Depositar(50m);

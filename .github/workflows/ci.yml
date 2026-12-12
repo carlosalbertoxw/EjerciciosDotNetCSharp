@@ -5,6 +5,9 @@ on:
     branches: [master]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build-y-pruebas:
     runs-on: ubuntu-latest
@@ -14,6 +17,27 @@ jobs:
         with:
           global-json-file: global.json
       - run: dotnet build -warnaserror
+      - run: dotnet format --no-restore --verify-no-changes
       - run: dotnet test --no-build
       - name: Ejecutar todos los ejercicios
         run: dotnet run --no-build --project EjerciciosDotNetCSharp/EjerciciosDotNetCSharp.csproj -- --todos
+
+  # Fusiona solo los PR de Dependabot con cambios de parche o menores, y únicamente
+  # si el job anterior terminó bien. Las versiones mayores se revisan a mano.
+  automerge:
+    needs: build-y-pruebas
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: metadatos
+        uses: dependabot/fetch-metadata@v3
+      - if: contains(fromJSON('["version-update:semver-patch", "version-update:semver-minor"]'), steps.metadatos.outputs.update-type)
+        # --match-head-commit: solo se fusiona el commit exacto que pasó las pruebas.
+        run: gh pr merge "$PR" --squash --match-head-commit "$COMMIT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}

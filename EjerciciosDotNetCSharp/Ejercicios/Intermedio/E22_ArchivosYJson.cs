@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace EjerciciosDotNetCSharp.Ejercicios;
+namespace EjerciciosDotNetCSharp.Ejercicios.Intermedio;
 
 /// <summary>
 /// Ejercicio 22 - Archivos y JSON.

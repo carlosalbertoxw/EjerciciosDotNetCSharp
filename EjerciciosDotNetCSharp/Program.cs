@@ -17,51 +17,8 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 System.Globalization.CultureInfo.CurrentCulture =
     System.Globalization.CultureInfo.GetCultureInfo("es-CO");
 
-// Catálogo de categorías, en orden de dificultad creciente.
-List<Categoria> categorias =
-[
-    new("Básico",
-    [
-        new E01_VariablesYTipos(),
-        new E02_Operadores(),
-        new E03_Cadenas(),
-        new E04_Condicionales(),
-        new E05_Bucles(),
-        new E06_Colecciones(),
-        new E07_Metodos(),
-        new E08_ClasesYObjetos(),
-        new E09_HerenciaPolimorfismo(),
-        new E10_Interfaces(),
-        new E11_Excepciones(),
-        new E12_Linq(),
-    ]),
-    new("Intermedio",
-    [
-        new E13_Genericos(),
-        new E14_DelegadosEventos(),
-        new E15_NullSafety(),
-        new E16_StructsVsClasses(),
-        new E17_EnumsPatternMatching(),
-        new E18_PropiedadesInmutabilidad(),
-        new E19_MetodosExtension(),
-        new E20_Iteradores(),
-        new E21_Disposable(),
-        new E22_ArchivosYJson(),
-    ]),
-    new("Avanzado",
-    [
-        new E23_AsyncAwait(),
-        new E24_Paralelismo(),
-        new E25_Concurrencia(),
-        new E26_InyeccionDependencias(),
-        new E27_Solid(),
-        new E28_PatronesDiseno(),
-        new E29_ReflexionAtributos(),
-        new E30_PruebasUnitarias(),
-        new E31_SpanMemory(),
-        new E32_ProgramacionFuncional(),
-    ]),
-];
+// Niveles en orden de dificultad creciente; Catalogo encuentra los ejercicios.
+IReadOnlyList<Categoria> categorias = Catalogo.Categorias();
 
 if (args.Contains("--todos"))
 {
@@ -74,7 +31,7 @@ MenuPrincipal(categorias);
 return 0;
 
 // --- Menú principal: elegir categoría -------------------------------------
-static void MenuPrincipal(List<Categoria> categorias)
+static void MenuPrincipal(IReadOnlyList<Categoria> categorias)
 {
     while (true)
     {
@@ -171,6 +128,3 @@ static bool EjecutarEjercicio(IEjercicio ejercicio)
     Console.WriteLine(new string('-', 50));
     return correcto;
 }
-
-// Agrupa un nivel con sus ejercicios.
-record Categoria(string Nombre, List<IEjercicio> Ejercicios);
